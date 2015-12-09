@@ -5,19 +5,19 @@ The **duraark-geometricenrichment** service provides a toolset to work with poin
 Its main components are:
 
 * File preprocessing: **paulhilbert/e57-processor**  
-(REST :x: / Docker :white_check_mark:)
+(REST-API :x: / Docker image :white_check_mark:)
 * BIM reconstruction: **ochi/duraark_pc2bim**  
-(REST :white_check_mark: / Docker :white_check_mark:)
+(REST-API :white_check_mark: / Docker image :white_check_mark:)
 * (Automatic) registration of point clouds and BIM models: **ochi/duraark_autoreg**  
-(REST :x: / Docker :white_check_mark:)
+(REST-API :x: / Docker image :white_check_mark:)
 * Association of point clouds and BIM models: **paulhilbert/duraark_assoc**  
-(REST :x: / Docker :white_check_mark:)
+(REST-API :x: / Docker image :white_check_mark:)
 * Difference detection between point clouds and BIM models: **paulhilbert/duraark_diffdetect**  
-(REST :x: / Docker :white_check_mark:)
+(REST-API :x: / Docker image :white_check_mark:)
 * Point cloud to potree converter: **paulhilbert/potreeconverter**  
-(REST :x: / Docker :white_check_mark:)
+(REST-API :x: / Docker image :white_check_mark:)
 * Point cloud compression: **paulhilbert/compress_e57n**  
-(REST :x: / Docker :x:)
+(REST-API :x: / Docker image :x:)
 
 All components are provided as Docker images and the documentation below show how to use them. We are currently working on the integration of the components into a REST-API, which will be finished until the end of January 2016.
 
