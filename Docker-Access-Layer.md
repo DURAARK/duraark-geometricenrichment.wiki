@@ -1,5 +1,3 @@
-# WP4/WP5 Microservice Infrastructure Manual
-
 ## Overview
 
 The general microservice structure of the geometric enrichment components can best be described visually by the following image:
