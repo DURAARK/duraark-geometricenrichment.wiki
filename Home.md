@@ -23,6 +23,6 @@ All components are provided as Docker images and the documentation below show ho
 
 The following links contain manuals/documentation on how to use the components via Docker and via the REST interface:
 
-[REST Access Layer (under development)](https://github.com/DURAARK/duraark-geometricenrichment/wiki/REST-Access-Layer)
+[Docker Images ](https://github.com/DURAARK/duraark-geometricenrichment/wiki/Docker-Access-Layer)
 
-[Docker Access Layer (feature complete)](https://github.com/DURAARK/duraark-geometricenrichment/wiki/Docker-Access-Layer)
+[REST API](https://github.com/DURAARK/duraark-geometricenrichment/wiki/REST-Access-Layer)
