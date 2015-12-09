@@ -1,4 +1,4 @@
-# duraark-geometricenrichment Service
+# duraark-geometricenrichment
 
 The **duraark-geometricenrichment** service provides a toolset to work with point clouds (E57) and BIM models (IFC).
 
