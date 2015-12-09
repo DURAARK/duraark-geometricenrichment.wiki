@@ -12,6 +12,6 @@ Its main functionalities are:
 
 We provide different access layers for this functionality:
 
-[REST Access Layer](https://github.com/DURAARK/duraark-geometricenrichment/wiki/REST-Access-Layer)
+[REST Access Layer (under development)](https://github.com/DURAARK/duraark-geometricenrichment/wiki/REST-Access-Layer)
 
-[Docker Access Layer](https://github.com/DURAARK/duraark-geometricenrichment/wiki/Docker-Access-Layer)
+[Docker Access Layer (feature complete)](https://github.com/DURAARK/duraark-geometricenrichment/wiki/Docker-Access-Layer)
