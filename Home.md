@@ -2,6 +2,8 @@
 
 The **duraark-geometricenrichment** service provides a toolset to work with point clouds (E57) and BIM models (IFC).
 
+| CAUTION: The BIM reconstruction component is currently only supported on Intel CPUs!
+
 Its main components are:
 
 * File preprocessing: **paulhilbert/e57-processor**  
