@@ -39,7 +39,7 @@ At this point we have all the data we need for “enrichment”. For example:
 In order to create an IFC reconstruction of our point cloud we can use: 
 
 ```
-docker run --rm -v /home/user/work:/work --input /work/a.e57n --output /work/reconstruction.ifc --outputjson /work/reconstruction.json
+docker run --rm -v /home/user/work:/work ochi/duraark_pc2bim --input /work/a.e57n --output /work/reconstruction.ifc --outputjson /work/reconstruction.json
 ```
 
 This will create both, an **.ifc** as well as **.json** version of the reconstruction. The latter is used for the RISE toolset. Note that we could also perform the above mentioned **.ifcmesh** generation for this reconstructed IFC again and use it instead of our **b.ifcmesh** in the following examples.
