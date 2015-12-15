@@ -1,11 +1,5 @@
 ## Overview
 
-The general microservice structure of the geometric enrichment components can best be described visually by the following image:
-
-In the diagram, cyan blocks represent file types and purple'ish blocks represent docker components (labels actually represent docker hub image names, so for example “docker pull paulhilbert/e57-processor” should work).
-
-Note that at the moment compression is not finished, but will be included for the final deliverable.
-
 ## Example Usage
 
 In order to exemplify the usage of our components we will show a quick walkthrough for a test dataset. We will denote the example pointcloud file as **a.e57** and the example IFC file as **b.ifc**. We also assume a docker installation and a working directory at /home/user/work/.
@@ -22,7 +16,7 @@ Spoken in commands we will do:
 docker run --rm -v /home/user/work:/work paulhilbert/e57-processor --input /work/a.e57 --output /work/a.e57n -l 0.02
 ```
 
-This will process the point cloud e57 file and create a new subsampled \*\*a.e57n\*\* which we will use for further processing.
+This will process the point cloud e57 file and create a new subsampled **a.e57n** which we will use for further processing.
 
 Similarly we will process the **.ifc** file: 
 
@@ -49,7 +43,7 @@ This will create both, an **.ifc** as well as **.json** version of the reconstru
 Since both representations - the pointcloud **.e57n** and the BIM **.ifcmesh** one - are probably not geometrically aligned yet we may perform an additional automatic registration step in order to get a **.rdf** format registration description file:
 
 ```
-docker run --rm -v /home/user/work:/work ochi/duraark\_autoreg --repra /work/a.e57n --reprb /work/b.ifcmesh --output /work/registration.rdf
+docker run --rm -v /home/user/work:/work ochi/duraark_autoreg --repra /work/a.e57n --reprb /work/b.ifcmesh --output /work/registration.rdf
 ```
 
 ## Association
@@ -57,7 +51,7 @@ docker run --rm -v /home/user/work:/work ochi/duraark\_autoreg --repra /work/a.e
 In order to associate point cloud subsets with IFC entities, we can use the association service which will provide us with an **.rdf** description of the association information:
 
 ```
-docker run --rm -v /home/user/work:/work paulhilbert/duraark\_assoc --pointcloud /work/a.e57n --ifc\_mesh /work/b.ifcmesh --registration /work/registration.rdf --output-file /work/association.rdf --epsilon 0.1
+docker run --rm -v /home/user/work:/work paulhilbert/duraark_assoc --rep-a /work/a.e57n --rep-b /work/b.ifcmesh --registration /work/registration.rdf --output-file /work/association.rdf --epsilon 0.1
 ```
 
 Note that in case of already aligned datasets (for example when using a reconstructed IFC), the registration flag may optionally be omitted.
@@ -69,7 +63,7 @@ Despite best efforts to explain this, there is a continuous request for the diff
 But there's no “nothing” which couldn't possibly be replaced by “something”, especially “something software”, so here it finally is: The DURAARK Difference Detection Component! It uses the association output from above in order to color points of a point cloud:
 
 ```
-docker run --rm -v /home/user/work:/work paulhilbert/duraark\_diffdetect --input /work/a.e57n --assoc /work/association.rdf --output /work/differences.e57n
+docker run --rm -v /home/user/work:/work paulhilbert/duraark_diffdetect --input /work/a.e57n --assoc /work/association.rdf --output /work/differences.e57n
 ```
 
 “So how is that useful? I could do that myself in my own visualization environment!” one might ask. Well, using the next component we can build a nice potree WebGL visualization using this colored **.e57n**!
@@ -79,10 +73,10 @@ docker run --rm -v /home/user/work:/work paulhilbert/duraark\_diffdetect --input
 This component is a modified version of the official PotreeConverter which lacks the importer for LAS/LAZ files but instead has a load plugin for (optionally colored) **.e57n** files, so we can e.g. use it to visualize differences:
 
 ```
-docker run --rm -v /home/user/work:/work -v /srv/http/potree:/http paulhilbert/potreeconverter --generate-page some\_name --outdir /http /work/differences.e57n
+docker run --rm -v /home/user/work:/work -v /srv/http/potree:/http paulhilbert/potreeconverter --generate-page some_name --outdir /http /work/differences.e57n
 ```
 
-This assumes the potree root to be at ///srv/http/potree// and will generate the accessible URL /host/potree/examples/some_name.html/.
+This assumes the potree root to be at /srv/http/potree/ and will generate the accessible URL /host/potree/examples/some_name.html/.
 
 ## Compression
 
