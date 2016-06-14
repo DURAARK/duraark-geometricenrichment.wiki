@@ -13,7 +13,7 @@ For pointclouds the internal format is called **.e57n** (for “E57 + normals”
 Spoken in commands we will do: 
 
 ```
-docker run --rm -v /home/user/work:/work paulhilbert/e57-processor --input /work/a.e57 --output /work/a.e57n -l 0.02
+docker run --rm -v /home/user/work:/work paulhilbert/e57_processor --input /work/a.e57 --output /work/a.e57n -l 0.02
 ```
 
 This will process the point cloud e57 file and create a new subsampled **a.e57n** which we will use for further processing.
